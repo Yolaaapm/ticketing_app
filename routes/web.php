@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\PaymentTypeController;
 use App\Http\Controllers\Admin\HistoriesController;
 use App\Http\Controllers\Admin\TiketController;
 use App\Http\Controllers\Admin\CategoryController;
@@ -45,6 +46,10 @@ Route::middleware('auth')->group(function () {
         // Histories
         Route::get('/histories', [HistoriesController::class, 'index'])->name('histories.index');
         Route::get('/histories/{id}', [HistoriesController::class, 'show'])->name('histories.show');
+
+        // Payment Types (Capstone Soal 1)
+        Route::resource('payment-types', PaymentTypeController::class);
+
     });
 });
 
